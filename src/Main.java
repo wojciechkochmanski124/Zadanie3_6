@@ -4,29 +4,30 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Podaj dowolny tekst:");
-        String tekst = sc.nextLine();
+        System.out.println("Podaj zakres tabliczki mnożenia (maksymalnie 28):");
+        int n = sc.nextInt();
 
-        StringBuilder wynik = new StringBuilder();
-
-        for (int i = 0; i < tekst.length(); i++) {
-            char c = tekst.charAt(i);
-
-            // Jeśli litera mała → zamień na dużą
-            if (Character.isLowerCase(c)) {
-                wynik.append(Character.toUpperCase(c));
-            }
-            // Jeśli litera duża → zamień na małą
-            else if (Character.isUpperCase(c)) {
-                wynik.append(Character.toLowerCase(c));
-            }
-            // Inne znaki pozostają bez zmian
-            else {
-                wynik.append(c);
-            }
+        // Nagłówek
+        System.out.print("    ");
+        for (int i = 1; i <= n; i++) {
+            System.out.printf("%4d", i);
         }
+        System.out.println();
 
-        System.out.println("Po zamianie:");
-        System.out.println(wynik);
+        // Linia oddzielająca — długość zależna od zakresu
+        System.out.print("    ");
+        for (int i = 0; i < n * 4; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
+
+        // Tabliczka mnożenia
+        for (int i = 1; i <= n; i++) {
+            System.out.printf("%2d |", i);
+            for (int j = 1; j <= n; j++) {
+                System.out.printf("%4d", i * j);
+            }
+            System.out.println();
+        }
     }
 }
